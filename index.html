@@ -7,7 +7,21 @@
 <meta name="description" content="Kareem Almosafi, Java backend engineer and team lead. Technical owner of ChatCC at Maids.cc, a real-time messaging platform handling 186,000+ messages a day.">
 <meta property="og:title" content="Kareem Almosafi, Java Backend Engineer">
 <meta property="og:description" content="Team lead and technical owner of ChatCC: real-time Java/Spring Boot messaging across WhatsApp, Telegram and Twilio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kareemalmosafii.github.io/">
+<meta property="og:image" content="https://kareemalmosafii.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F2F4F7">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1A2B'/%3E%3Ccircle cx='11' cy='16' r='4' fill='%23E8A33D'/%3E%3Ccircle cx='22' cy='16' r='4' fill='%232F5BEA'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,12 +32,21 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
   <a class="mark" href="#top" aria-label="Kareem Almosafi, back to top">KA</a>
   <nav aria-label="Sections">
     <a href="#chatcc">ChatCC</a>
     <a href="#experience">Experience</a>
     <a href="#ventures">Ventures</a>
+    <a href="#projects">Projects</a>
     <a href="#stack">Stack</a>
+    <button class="icon-btn" id="jumpBtn" type="button" aria-haspopup="dialog" aria-label="Jump to a section">
+      <span class="kbd" aria-hidden="true">⌘K</span><span class="jump-text">Jump to</span>
+    </button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+    </button>
     <a href="#contact" class="nav-cta">Get in touch</a>
   </nav>
 </header>
@@ -47,7 +70,7 @@
     <svg id="routerSvg" viewBox="0 0 560 420" role="img" aria-label="Diagram: messages from WhatsApp, Telegram and Twilio flow through Kafka into ChatCC, then out to live agents over WebSockets and to the AI responder.">
       <defs>
         <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-          <path d="M20 0H0V20" fill="none" stroke="#D5DBE3" stroke-width="1"/>
+          <path class="grid-line" d="M20 0H0V20" fill="none" stroke-width="1"/>
         </pattern>
       </defs>
       <rect x="0" y="0" width="560" height="420" fill="url(#grid)" opacity=".55"/>
@@ -147,6 +170,31 @@
       </div>
     </div>
 
+    <div class="journey" id="journey">
+      <div class="journey-head">
+        <h3>Follow one message through ChatCC</h3>
+        <p>Step through what happens between a customer pressing send and an agent seeing the message.</p>
+      </div>
+      <ol class="j-steps" role="list">
+        <li><button type="button" data-step="0" aria-current="step"><span class="j-dot"></span>Customer sends</button></li>
+        <li><button type="button" data-step="1"><span class="j-dot"></span>Kafka</button></li>
+        <li><button type="button" data-step="2"><span class="j-dot"></span>Routing</button></li>
+        <li><button type="button" data-step="3"><span class="j-dot"></span>State</button></li>
+        <li><button type="button" data-step="4"><span class="j-dot"></span>Agent screen</button></li>
+        <li><button type="button" data-step="5"><span class="j-dot"></span>AI reply</button></li>
+      </ol>
+      <div class="j-panel" aria-live="polite">
+        <p class="j-count">Step <span id="jNum">1</span> of 6</p>
+        <h4 id="jTitle">A customer replies</h4>
+        <p id="jText">A customer replies on WhatsApp, Telegram or SMS. The provider calls ChatCC's webhook with the message and its metadata.</p>
+        <p class="j-tech" id="jTech">WhatsApp · Telegram · Twilio Messaging API · webhooks</p>
+        <div class="j-nav">
+          <button class="btn btn-line btn-small" type="button" id="jPrev" disabled>Previous step</button>
+          <button class="btn btn-solid btn-small" type="button" id="jNext">Next step</button>
+        </div>
+      </div>
+    </div>
+
     <div class="owns">
       <h3>What I own on ChatCC</h3>
       <ul class="owns-list">
@@ -203,6 +251,50 @@
   </ol>
 </section>
 
+<!-- WORKFLOW -->
+<section class="wrap section workflow" id="workflow">
+  <h2>How my team ships</h2>
+  <p class="section-intro">I introduced spec-driven development at Maids.cc. Design gets agreed before anyone writes code, which means fewer rewrites and reviews that are about the code rather than the idea.</p>
+  <div class="flow-scroll" tabindex="0" role="region" aria-label="Spec-driven workflow diagram, scrolls sideways on small screens">
+    <svg class="flow" viewBox="0 52 1040 216" role="img" aria-labelledby="flowTitle flowDesc">
+      <title id="flowTitle">Spec-driven development workflow</title>
+      <desc id="flowDesc">A task goes to a product analyst working with an AI agent, which produces a spec and technical plan. The tech lead reviews it and either sends it back with changes or approves it for development by four developers, then testing by three QA engineers, then release.</desc>
+      <defs>
+        <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker>
+      </defs>
+      <g class="f-links">
+        <path d="M112 130 H150" marker-end="url(#arw)"/>
+        <path d="M290 130 H328" marker-end="url(#arw)"/>
+        <path d="M458 130 H496" marker-end="url(#arw)"/>
+        <path d="M636 130 H674" marker-end="url(#arw)"/>
+        <path d="M790 130 H828" marker-end="url(#arw)"/>
+        <path d="M934 130 H962" marker-end="url(#arw)"/>
+      </g>
+      <path class="f-loop" d="M566 166 C566 236 393 236 393 170" marker-end="url(#arw)"/>
+      <text class="f-loop-label" x="480" y="252">Changes requested</text>
+
+      <g class="f-node"><rect x="16" y="98" width="96" height="64" rx="12"/><text x="64" y="135">Task</text></g>
+      <g class="f-node"><rect x="150" y="98" width="140" height="64" rx="12"/><text x="220" y="126">Analyst</text><text x="220" y="146" class="f-sub">+ AI agent</text></g>
+      <g class="f-node"><rect x="328" y="98" width="130" height="64" rx="12"/><text x="393" y="126">Spec and</text><text x="393" y="146">technical plan</text></g>
+      <g class="f-node f-key"><rect x="496" y="94" width="140" height="72" rx="14"/><text x="566" y="126">Tech lead</text><text x="566" y="146" class="f-sub">review (me)</text></g>
+      <g class="f-node"><rect x="674" y="98" width="116" height="64" rx="12"/><text x="732" y="135">Development</text></g>
+      <g class="f-node"><rect x="828" y="98" width="106" height="64" rx="12"/><text x="881" y="135">QA</text></g>
+      <g class="f-node f-end"><rect x="962" y="98" width="64" height="64" rx="32"/><text x="994" y="135">Ship</text></g>
+
+      <text class="f-note" x="732" y="196">4 developers</text>
+      <text class="f-note" x="881" y="196">3 QA engineers</text>
+      <text class="f-note" x="220" y="76">turns the task into a spec</text>
+      <text class="f-note" x="652" y="76">Approved</text>
+    </svg>
+  </div>
+  <p class="swipe-hint">Swipe sideways to see the whole flow.</p>
+  <ul class="flow-notes">
+    <li><strong>Analysts write with an agent.</strong> Product analysts describe the task and an AI agent drafts the spec and technical plan with them.</li>
+    <li><strong>I review the design, not just the code.</strong> Changes go back to the spec. Nothing reaches development until the plan holds up.</li>
+    <li><strong>Engineers build what was agreed.</strong> Code review and QA check the work against a spec everyone has already read.</li>
+  </ul>
+</section>
+
 <!-- VENTURES -->
 <section class="band band-ink" id="ventures">
   <div class="wrap">
@@ -210,6 +302,42 @@
     <p class="section-intro">Outside my day job I build products for merchants in Syria. Both taught me to work from what users actually do, not what I assume.</p>
     <div class="ventures">
       <article class="venture">
+        <div class="ba" id="ba" style="--pos: 50%">
+          <div class="ba-layer ba-before" aria-hidden="true">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <pattern id="bedding" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+                  <rect width="28" height="28" fill="#8C7A66"/><rect width="14" height="28" fill="#7E6D5A"/>
+                </pattern>
+                <radialGradient id="lamp" cx="22%" cy="18%" r="80%"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".35"/><stop offset="1" stop-color="#1B140C" stop-opacity=".55"/></radialGradient>
+              </defs>
+              <rect width="400" height="300" fill="url(#bedding)"/>
+              <g transform="translate(200 158) rotate(-9) translate(-200 -158)">
+                <path d="M150 70 L120 82 L88 120 L112 140 L132 124 L134 236 L268 236 L270 124 L290 140 L314 120 L282 82 L252 70 C240 90 162 90 150 70Z" fill="#4E7558"/>
+                <path d="M150 150 C175 160 200 140 230 158 M140 196 C170 188 205 212 262 196 M182 110 C190 130 176 150 188 172" stroke="#3A5A43" stroke-width="3" fill="none" opacity=".8"/>
+              </g>
+              <rect width="400" height="300" fill="url(#lamp)"/>
+            </svg>
+            <span class="ba-tag">Phone photo</span>
+          </div>
+          <div class="ba-layer ba-after" aria-hidden="true">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <radialGradient id="studio" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE2EA"/></radialGradient>
+                <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+              </defs>
+              <rect width="400" height="300" fill="url(#studio)"/>
+              <ellipse cx="200" cy="252" rx="92" ry="12" fill="#0E1A2B" opacity=".22" filter="url(#soft)"/>
+              <path d="M150 62 L118 76 L84 116 L110 138 L132 120 L134 238 L266 238 L268 120 L290 138 L316 116 L282 76 L250 62 C238 84 162 84 150 62Z" fill="#3F8A5C"/>
+              <path d="M150 62 C162 84 238 84 250 62" stroke="#2F6E48" stroke-width="5" fill="none"/>
+              <path d="M134 120 L134 238 L160 238 L156 124Z" fill="#000" opacity=".08"/>
+            </svg>
+            <span class="ba-tag">SouraPost result</span>
+          </div>
+          <div class="ba-handle" aria-hidden="true"><span></span></div>
+          <label class="sr-only" for="baRange">Compare the phone photo with the SouraPost result</label>
+          <input type="range" id="baRange" min="0" max="100" value="50">
+        </div>
         <p class="v-dates">Apr – Dec 2026 · Founder</p>
         <h3>SouraPost</h3>
         <p>An AI app on mobile, web and an admin dashboard that turns phone photos of clothing into studio-quality product images for shops in Syria.</p>
@@ -221,6 +349,19 @@
         <p class="v-note">I designed pay-per-post pricing and used product analytics and merchant feedback to decide what to build next.</p>
       </article>
       <article class="venture">
+        <div class="omni" aria-hidden="true">
+          <svg viewBox="0 0 400 300">
+            <g class="o-wires" fill="none">
+              <path d="M200 150 L82 70"/><path d="M200 150 L318 70"/><path d="M200 150 L70 200"/><path d="M200 150 L330 200"/><path d="M200 150 L200 262"/>
+            </g>
+            <g class="o-ch"><rect x="34" y="48" width="96" height="40" rx="20"/><text x="82" y="73">Online store</text></g>
+            <g class="o-ch"><rect x="270" y="48" width="96" height="40" rx="20"/><text x="318" y="73">Social media</text></g>
+            <g class="o-ch"><rect x="22" y="180" width="96" height="40" rx="20"/><text x="70" y="205">WhatsApp</text></g>
+            <g class="o-ch"><rect x="282" y="180" width="96" height="40" rx="20"/><text x="330" y="205">Physical shop</text></g>
+            <g class="o-ch"><rect x="146" y="244" width="108" height="40" rx="20"/><text x="200" y="269">Orders and stock</text></g>
+            <g class="o-core"><circle cx="200" cy="150" r="46"/><text x="200" y="146">Erteqa</text><text x="200" y="164" class="o-sub">one dashboard</text></g>
+          </svg>
+        </div>
         <p class="v-dates">Aug 2025 – Nov 2026 · Co-founder and CEO</p>
         <h3>Erteqa</h3>
         <p>An omnichannel commerce platform for Syrian merchants, built by a team of three. I led discovery, requirements, product and pitching, and worked on the Spring Boot and Next.js architecture.</p>
@@ -231,6 +372,55 @@
       </article>
     </div>
   </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="wrap section" id="projects">
+  <h2>Public projects</h2>
+  <p class="section-intro">Most of my recent work, including ChatCC, SouraPost and Erteqa, lives in private repositories. These are the public ones, from university and earlier.</p>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button type="button" aria-pressed="true" data-filter="all">All</button>
+    <button type="button" aria-pressed="false" data-filter="spring">Spring Boot</button>
+    <button type="button" aria-pressed="false" data-filter="algo">Algorithms</button>
+    <button type="button" aria-pressed="false" data-filter="graphics">Graphics</button>
+  </div>
+  <ul class="projects">
+    <li data-tags="spring">
+      <a href="https://github.com/KAREEMALMOSAFII/SpringBoot-Base-Project" target="_blank" rel="noopener">
+        <span class="p-name">Spring Boot base project</span>
+        <span class="p-desc">A starting point for secure Spring Boot services: JWT auth, Redis caching, rate-limited login, PayPal payments, email verification and Passay password rules.</span>
+        <span class="p-tech">Java · Spring Security · Redis · PayPal</span>
+      </a>
+    </li>
+    <li data-tags="spring">
+      <a href="https://github.com/KAREEMALMOSAFII/Library_Managment_System" target="_blank" rel="noopener">
+        <span class="p-name">Library management system</span>
+        <span class="p-desc">Books, patrons and borrowing records, with JWT security, caching, AOP logging of performance metrics and transactional integrity.</span>
+        <span class="p-tech">Spring Boot · PostgreSQL · Docker · AOP</span>
+      </a>
+    </li>
+    <li data-tags="spring">
+      <a href="https://github.com/KAREEMALMOSAFII/SCHOOLSERA" target="_blank" rel="noopener">
+        <span class="p-name">Schoolsera</span>
+        <span class="p-desc">Backend for an online school: courses, lectures, authors, students and video resources, with PayPal checkout, caching and a global exception handler.</span>
+        <span class="p-tech">Spring Boot · Maven · PayPal · caching</span>
+      </a>
+    </li>
+    <li data-tags="algo">
+      <a href="https://github.com/KAREEMALMOSAFII/Ludo-Intelligence-Search-Algorithms" target="_blank" rel="noopener">
+        <span class="p-name">Ludo with search algorithms</span>
+        <span class="p-desc">Ludo in Java, with computer players that pick their moves using search algorithms.</span>
+        <span class="p-tech">Java · game AI · search</span>
+      </a>
+    </li>
+    <li data-tags="graphics">
+      <a href="https://github.com/KAREEMALMOSAFII/al-aqsa-mosque-project-open-gl-legacy" target="_blank" rel="noopener">
+        <span class="p-name">Al-Aqsa Mosque in OpenGL</span>
+        <span class="p-desc">An explorable 3D model of the Al-Aqsa compound in C++ and legacy OpenGL, with textured models, a skybox, a free camera and sound.</span>
+        <span class="p-tech">C++ · OpenGL · 3D</span>
+      </a>
+    </li>
+  </ul>
 </section>
 
 <!-- STACK -->
@@ -323,6 +513,15 @@
 <footer class="foot wrap">
   <p>Kareem Almosafi, Damascus. Built as a plain HTML, CSS and JavaScript page.</p>
 </footer>
+
+<dialog class="palette" id="palette" aria-label="Jump to a section">
+  <form method="dialog" class="pal-form">
+    <label class="sr-only" for="palInput">Search sections and actions</label>
+    <input id="palInput" type="text" placeholder="Type a section or action" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palList">
+    <ul id="palList" role="listbox"></ul>
+    <p class="pal-hint">Enter to go · Esc to close</p>
+  </form>
+</dialog>
 
 <script src="script.js"></script>
 </body>
