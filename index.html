@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kareem Almosafi · Java Backend Engineer</title>
+<meta name="description" content="Kareem Almosafi, Java backend engineer and team lead. Technical owner of ChatCC at Maids.cc, a real-time messaging platform handling 186,000+ messages a day.">
+<meta property="og:title" content="Kareem Almosafi, Java Backend Engineer">
+<meta property="og:description" content="Team lead and technical owner of ChatCC: real-time Java/Spring Boot messaging across WhatsApp, Telegram and Twilio.">
+<meta name="theme-color" content="#F2F4F7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1A2B'/%3E%3Ccircle cx='11' cy='16' r='4' fill='%23E8A33D'/%3E%3Ccircle cx='22' cy='16' r='4' fill='%232F5BEA'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="Kareem Almosafi, back to top">KA</a>
+  <nav aria-label="Sections">
+    <a href="#chatcc">ChatCC</a>
+    <a href="#experience">Experience</a>
+    <a href="#ventures">Ventures</a>
+    <a href="#stack">Stack</a>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <h1>Kareem<br>Almosafi</h1>
+    <p class="role">Java backend engineer and team lead</p>
+    <p class="lede">I build and run ChatCC at Maids.cc: the real-time platform that carries 47,000+ customer conversations a day across WhatsApp, Telegram and Twilio. Spring Boot, Kafka, Redis, and a lot of care about what happens when two messages arrive at once.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="#contact">Get in touch</a>
+      <a class="btn btn-line" href="https://github.com/KAREEMALMOSAFII" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/kareem-almosafi-72b1b3310" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+
+  <figure class="router" aria-labelledby="router-cap">
+    <svg id="routerSvg" viewBox="0 0 560 420" role="img" aria-label="Diagram: messages from WhatsApp, Telegram and Twilio flow through Kafka into ChatCC, then out to live agents over WebSockets and to the AI responder.">
+      <defs>
+        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M20 0H0V20" fill="none" stroke="#D5DBE3" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="560" height="420" fill="url(#grid)" opacity=".55"/>
+
+      <!-- paths -->
+      <g class="wires" fill="none">
+        <path id="p-wa"  d="M96 80  C170 80 170 210 236 210"/>
+        <path id="p-tg"  d="M96 210 L236 210"/>
+        <path id="p-tw"  d="M96 340 C170 340 170 210 236 210"/>
+        <path id="p-bus" d="M300 210 L350 210"/>
+        <path id="p-ag"  d="M434 196 C466 196 466 120 488 120"/>
+        <path id="p-ai"  d="M434 224 C466 224 466 300 488 300"/>
+      </g>
+
+      <!-- sources -->
+      <g class="node src" transform="translate(20 58)"><rect width="76" height="44" rx="10"/><text x="38" y="27">WhatsApp</text></g>
+      <g class="node src" transform="translate(20 188)"><rect width="76" height="44" rx="10"/><text x="38" y="27">Telegram</text></g>
+      <g class="node src" transform="translate(20 318)"><rect width="76" height="44" rx="10"/><text x="38" y="27">Twilio</text></g>
+
+      <!-- kafka -->
+      <g class="node bus" transform="translate(236 168)">
+        <rect width="64" height="84" rx="8"/>
+        <line x1="10" y1="30" x2="54" y2="30"/><line x1="10" y1="42" x2="54" y2="42"/><line x1="10" y1="54" x2="54" y2="54"/>
+        <text x="32" y="20">Kafka</text>
+        <text x="32" y="74" class="sub">events</text>
+      </g>
+
+      <!-- core -->
+      <g class="node core" transform="translate(350 170)">
+        <rect width="84" height="80" rx="14"/>
+        <text x="42" y="38">ChatCC</text>
+        <text x="42" y="56" class="sub">Spring Boot</text>
+      </g>
+
+      <!-- sinks -->
+      <g class="node sink" transform="translate(488 98)"><rect width="66" height="44" rx="10"/><text x="33" y="20">Agents</text><text x="33" y="33" class="sub">WebSocket</text></g>
+      <g class="node sink" transform="translate(488 278)"><rect width="66" height="44" rx="10"/><text x="33" y="20">AI</text><text x="33" y="33" class="sub">responder</text></g>
+
+      <!-- redis under core -->
+      <g class="node store" transform="translate(358 290)"><rect width="68" height="34" rx="17"/><text x="34" y="21">Redis</text></g>
+      <path class="wire-thin" d="M392 250 L392 290"/>
+      <g class="node store" transform="translate(358 96)"><rect width="68" height="34" rx="17"/><text x="34" y="21">MySQL</text></g>
+      <path class="wire-thin" d="M392 130 L392 170"/>
+
+      <g id="packets"></g>
+    </svg>
+    <figcaption id="router-cap">
+      <span class="count" id="msgCount" aria-live="off">0</span>
+      <span class="count-label">messages ChatCC has routed since you opened this page, at its daily average of 186,000</span>
+      <button class="pause" id="pauseBtn" type="button" aria-pressed="false">Pause</button>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- CHATCC -->
+<section class="band" id="chatcc">
+  <div class="wrap">
+    <h2>ChatCC, built from the ground up</h2>
+    <p class="section-intro">Maids.cc is a domestic staffing company with 30,000+ contracted clients, and most of them talk to us by message. I joined in June 2024, built ChatCC largely from scratch, and became its technical owner and team lead six months later.</p>
+
+    <dl class="figures">
+      <div><dt>47,000+</dt><dd>conversations a day</dd></div>
+      <div><dt>186,000+</dt><dd>messages a day</dd></div>
+      <div><dt>~90%</dt><dd>less latency on delivery-status processing</dd></div>
+      <div><dt>7</dt><dd>engineers on the team: 4 developers, 3 QA</dd></div>
+    </dl>
+
+    <div class="race">
+      <div class="race-copy">
+        <h3>The race condition behind a 90% latency cut</h3>
+        <p>Twilio sends a callback for every status change: sent, delivered, read. They don't always arrive in that order. When a <em>read</em> landed before its <em>delivered</em>, two threads wrote to the same row and the older status won. Agents saw messages go backwards.</p>
+        <p>The fix was optimistic locking on the message record plus a Redis cache of each message's current state, so stale callbacks are rejected in memory before they ever touch MySQL. Replay the callbacks below and switch the fix on and off.</p>
+      </div>
+
+      <div class="race-demo" aria-label="Interactive race condition demo">
+        <div class="race-controls">
+          <label class="switch">
+            <input type="checkbox" id="lockToggle" checked>
+            <span class="track" aria-hidden="true"></span>
+            <span>Optimistic locking + Redis state</span>
+          </label>
+          <button class="btn btn-solid btn-small" id="replayBtn" type="button">Replay callbacks</button>
+        </div>
+
+        <div class="lanes">
+          <div class="lane"><span class="lane-name">Thread A</span><div class="lane-track"><span class="cb" id="cbA">delivered · v2</span></div></div>
+          <div class="lane"><span class="lane-name">Thread B</span><div class="lane-track"><span class="cb" id="cbB">read · v3</span></div></div>
+        </div>
+
+        <div class="record">
+          <span class="record-label">Message SM-4821 in MySQL</span>
+          <span class="record-status" id="recordStatus" data-state="sent">sent</span>
+          <span class="record-version" id="recordVersion">version 1</span>
+        </div>
+
+        <pre class="log" id="raceLog" aria-live="polite">Press “Replay callbacks” to run.</pre>
+      </div>
+    </div>
+
+    <div class="owns">
+      <h3>What I own on ChatCC</h3>
+      <ul class="owns-list">
+        <li><strong>Messaging and routing.</strong> The integration layer for WhatsApp, Telegram and Twilio, including Twilio Conversations, Studio, Content API, Messaging API and Node.js serverless functions.</li>
+        <li><strong>Async processing.</strong> Multithreaded, event-driven pipelines on Kafka and RabbitMQ, with WebSockets pushing every update to agents in real time.</li>
+        <li><strong>Spec-driven development.</strong> Product analysts work with an AI agent that turns tasks into specs and technical plans. I review them before coding starts, so the design is agreed first.</li>
+        <li><strong>Production quality.</strong> JUnit and Mockito tests, Grafana monitoring and logging, code review, Docker and CI/CD. I also run technical interviews and brought Claude Code and Cursor into the team's daily work.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="wrap section" id="experience">
+  <h2>Experience</h2>
+  <ol class="timeline">
+    <li class="tl-item">
+      <div class="tl-when"><time>Dec 2024</time> – now</div>
+      <div class="tl-body">
+        <h3>Software Engineering Team Lead</h3>
+        <p class="tl-org">Maids.cc, AI and Tech department · Remote, UAE</p>
+        <p>Technical direction and delivery for ChatCC, from prioritization and estimates to release, working with executive and product leadership. Still writing production code every day.</p>
+        <button class="more" type="button" aria-expanded="false" aria-controls="tl1">Show details</button>
+        <ul class="tl-more" id="tl1" hidden>
+          <li>Lead 4 developers and 3 QA engineers end to end.</li>
+          <li>Own architecture and technical design across the platform and its WhatsApp, Telegram and Twilio integrations.</li>
+          <li>Design and review async, multithreaded, event-driven processing with Kafka and RabbitMQ, backed by MySQL and Redis.</li>
+          <li>Introduced spec-driven development with an AI agent for product analysts.</li>
+          <li>Mentor engineers, run technical interviews, and drive adoption of AI tools.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="tl-item">
+      <div class="tl-when"><time>Jun 2024</time> – Dec 2024</div>
+      <div class="tl-body">
+        <h3>Software Engineer</h3>
+        <p class="tl-org">Maids.cc · Remote, UAE</p>
+        <p>Built ChatCC largely from the ground up as a real-time Java and Spring Boot microservice platform. Promoted to team lead after six months.</p>
+        <button class="more" type="button" aria-expanded="false" aria-controls="tl2">Show details</button>
+        <ul class="tl-more" id="tl2" hidden>
+          <li>Designed and owned the messaging, routing and integration layer across WhatsApp, Telegram and Twilio.</li>
+          <li>Implemented event-driven processing on Kafka and RabbitMQ, with WebSockets for real-time agent communication.</li>
+          <li>Fixed a production race condition in the Twilio → ChatCC → AI response flow with optimistic locking and Redis message-state caching, cutting delivery-status latency by about 90%.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="tl-item">
+      <div class="tl-when">Before 2024</div>
+      <div class="tl-body">
+        <h3>Freelance backend work</h3>
+        <p>About five years of Java, starting in high school, and freelance backend projects before joining Maids.cc.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- VENTURES -->
+<section class="band band-ink" id="ventures">
+  <div class="wrap">
+    <h2>Things I've started</h2>
+    <p class="section-intro">Outside my day job I build products for merchants in Syria. Both taught me to work from what users actually do, not what I assume.</p>
+    <div class="ventures">
+      <article class="venture">
+        <p class="v-dates">Apr – Dec 2026 · Founder</p>
+        <h3>SouraPost</h3>
+        <p>An AI app on mobile, web and an admin dashboard that turns phone photos of clothing into studio-quality product images for shops in Syria.</p>
+        <dl class="v-stats">
+          <div><dt>112</dt><dd>merchants in three months</dd></div>
+          <div><dt>26</dt><dd>onboarded in the first two weeks</dd></div>
+          <div><dt>220+</dt><dd>images generated</dd></div>
+        </dl>
+        <p class="v-note">I designed pay-per-post pricing and used product analytics and merchant feedback to decide what to build next.</p>
+      </article>
+      <article class="venture">
+        <p class="v-dates">Aug 2025 – Nov 2026 · Co-founder and CEO</p>
+        <h3>Erteqa</h3>
+        <p>An omnichannel commerce platform for Syrian merchants, built by a team of three. I led discovery, requirements, product and pitching, and worked on the Spring Boot and Next.js architecture.</p>
+        <dl class="v-stats">
+          <div><dt>2nd</dt><dd>Best Technical Solution, TEXPO 2026</dd></div>
+          <div><dt>3</dt><dd>finalists from 200+ projects</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="wrap section" id="stack">
+  <h2>Stack</h2>
+  <p class="section-intro">Pick an area to see where I've used it in production.</p>
+  <div class="stack" role="tablist" aria-label="Skill areas">
+    <button role="tab" aria-selected="true" aria-controls="sp-backend" id="st-backend">Backend</button>
+    <button role="tab" aria-selected="false" aria-controls="sp-rt" id="st-rt" tabindex="-1">Messaging and real-time</button>
+    <button role="tab" aria-selected="false" aria-controls="sp-data" id="st-data" tabindex="-1">Data</button>
+    <button role="tab" aria-selected="false" aria-controls="sp-quality" id="st-quality" tabindex="-1">Testing and observability</button>
+    <button role="tab" aria-selected="false" aria-controls="sp-infra" id="st-infra" tabindex="-1">Infrastructure</button>
+    <button role="tab" aria-selected="false" aria-controls="sp-practice" id="st-practice" tabindex="-1">Practices</button>
+  </div>
+  <div class="stack-panels">
+    <div role="tabpanel" id="sp-backend" aria-labelledby="st-backend">
+      <ul class="chips"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>Spring Data JPA</li><li>Hibernate</li><li>Node.js</li><li>REST APIs</li><li>Webhooks</li><li>Microservices</li><li>Multithreading</li><li>Java concurrency</li></ul>
+      <p>ChatCC's services are Spring Boot microservices. The Twilio side runs on Node.js serverless functions. Concurrency is where most of the interesting bugs live.</p>
+    </div>
+    <div role="tabpanel" id="sp-rt" aria-labelledby="st-rt" hidden>
+      <ul class="chips"><li>Kafka</li><li>RabbitMQ</li><li>WebSockets</li><li>Event-driven architecture</li><li>Twilio Conversations</li><li>Twilio Studio</li><li>Content API</li><li>Messaging API</li></ul>
+      <p>Inbound messages and status callbacks go through Kafka and RabbitMQ. Agents get every update over WebSockets without refreshing.</p>
+    </div>
+    <div role="tabpanel" id="sp-data" aria-labelledby="st-data" hidden>
+      <ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>Redis</li><li>Schema design</li><li>Query optimization</li></ul>
+      <p>MySQL is ChatCC's system of record and Redis holds hot message state. PostgreSQL is my default on most other projects.</p>
+    </div>
+    <div role="tabpanel" id="sp-quality" aria-labelledby="st-quality" hidden>
+      <ul class="chips"><li>JUnit</li><li>Mockito</li><li>Unit testing</li><li>Integration testing</li><li>Grafana</li><li>Monitoring</li><li>Logging</li></ul>
+      <p>I use these every day. Tests and dashboards are how a seven-person team ships to a platform this busy without breaking it.</p>
+    </div>
+    <div role="tabpanel" id="sp-infra" aria-labelledby="st-infra" hidden>
+      <ul class="chips"><li>Docker</li><li>AWS</li><li>Maven</li><li>Gradle</li><li>Linux</li><li>Nginx</li><li>Git</li><li>CI/CD</li><li>Railway</li><li>DigitalOcean</li><li>Render</li></ul>
+      <p>Docker and CI/CD at work. Railway, DigitalOcean and Render for shipping my own products quickly.</p>
+    </div>
+    <div role="tabpanel" id="sp-practice" aria-labelledby="st-practice" hidden>
+      <ul class="chips"><li>System design</li><li>Code review</li><li>Agile</li><li>Scrum</li><li>Spec-driven development</li><li>AI-assisted development</li><li>Angular</li><li>Next.js</li></ul>
+      <p>Specs before code, reviews on everything, and AI tools used deliberately. I also work in Angular and Next.js when a product needs a front end.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECOGNITION + EDUCATION -->
+<section class="wrap section split" id="recognition">
+  <div>
+    <h2>Recognition</h2>
+    <ul class="plain">
+      <li><strong>TEXPO 2026</strong> 2nd place, Best Technical Solution (Erteqa)</li>
+      <li><strong>Syrian Technocrats 2026</strong> 1st place, qualifying stage</li>
+      <li><strong>World Robot Olympiad 2022</strong> National gold medal</li>
+      <li><strong>DCPC 2022</strong> Finalist</li>
+      <li><strong>TEDxDamascusUniversity</strong> Organizing team, public relations and sponsorship, 2026 – now</li>
+      <li><strong>JCI Public Speaking</strong> Level 4</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Education</h2>
+    <ul class="plain">
+      <li><strong>Damascus University, 2021 – 2026</strong> B.Eng. Informatics Engineering, Software Engineering</li>
+      <li><strong>Syrian Baccalaureate, Computer Technology</strong> 98.34%. Ranked 20th in Syria and 6th in my governorate.</li>
+    </ul>
+    <h2 class="h2-gap">Languages</h2>
+    <ul class="plain">
+      <li><strong>Arabic</strong> Native</li>
+      <li><strong>English</strong> C1, professional working proficiency</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Building something real-time?</h2>
+    <p>I'm open to backend and team lead roles, and to talking about messaging systems with anyone who has a hard one.</p>
+    <div class="contact-row">
+      <button class="btn btn-solid btn-big" id="copyEmail" type="button" data-email="kareemalmosafi04@gmail.com">Copy email address</button>
+      <a class="btn btn-line btn-big" href="mailto:kareemalmosafi04@gmail.com">Send an email</a>
+    </div>
+    <p class="email-line">kareemalmosafi04@gmail.com</p>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    <ul class="contact-links">
+      <li><a href="https://github.com/KAREEMALMOSAFII" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/kareem-almosafi-72b1b3310" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <p>Kareem Almosafi, Damascus. Built as a plain HTML, CSS and JavaScript page.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
