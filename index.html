@@ -386,9 +386,16 @@
   </div>
   <ul class="projects">
     <li data-tags="spring">
+      <a href="https://github.com/KAREEMALMOSAFII/webhook-status-gateway" target="_blank" rel="noopener">
+        <span class="p-name">Webhook status gateway</span>
+        <span class="p-desc">A Spring Boot service that turns messaging-provider status callbacks into a reliable event stream: HMAC signature check, idempotency, rank-ordered updates in one SQL statement, a transactional outbox with retries, Prometheus metrics, Docker Compose and integration tests against PostgreSQL.</span>
+        <span class="p-tech">Spring Boot · PostgreSQL · outbox · Prometheus</span>
+      </a>
+    </li>
+    <li data-tags="spring">
       <a href="https://github.com/KAREEMALMOSAFII/message-status-ordering" target="_blank" rel="noopener">
         <span class="p-name">Message status ordering</span>
-        <span class="p-desc">A small Java library for a real messaging problem: delivery-status callbacks that arrive late, twice or out of order. Monotonic state ranks and optimistic locking keep the stored status correct, with concurrency tests and CI. A clean-room reduction of work I do in production.</span>
+        <span class="p-desc">A small Java library for a real messaging problem: delivery-status callbacks that arrive late, twice or out of order. Monotonic ranks and optimistic locking, with in-memory, PostgreSQL and Redis stores tested against real servers. A clean-room reduction of work I do in production.</span>
         <span class="p-tech">Java · concurrency · optimistic locking · JUnit</span>
       </a>
     </li>
